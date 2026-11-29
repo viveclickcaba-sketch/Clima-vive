@@ -25,7 +25,7 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar librerías
-        run: pip install xarray h5netcdf s3fs pyproj numpy
+        run: pip install xarray h5netcdf h5py s3fs pyproj numpy
 
       - name: Bajar pronóstico del SMN
         run: python actualizar.py
