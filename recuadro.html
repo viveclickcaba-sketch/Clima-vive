@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El tiempo en la Ciudad - VIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: transparent; font-family: Montserrat, Arial, sans-serif; }
+  a.caja { display: block; height: 140px; background: #0e0e0e; color: #fff; border-radius: 6px; overflow: hidden; text-decoration: none; }
+  .zocalo { display: flex; align-items: center; gap: 10px; background: #FF0000; height: 28px; padding: 0 12px; font-weight: 800; font-size: 12px; letter-spacing: 1px; white-space: nowrap; }
+  .zocalo .hora { margin-left: auto; font-weight: 500; font-size: 11px; letter-spacing: 0; }
+  .cuerpo { display: flex; align-items: center; gap: 16px; height: 112px; padding: 0 14px; }
+  .ahora { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .temp { font-weight: 800; font-size: 46px; line-height: 1; }
+  .det { font-size: 11px; line-height: 1.6; color: #cfcfcf; font-weight: 500; text-transform: uppercase; }
+  .det b { color: #fff; font-weight: 800; }
+  .curva { flex: 1; min-width: 0; height: 80px; }
+  .dias { display: flex; gap: 4px; flex-shrink: 0; }
+  .dia { width: 64px; text-align: center; padding: 6px 2px; border-radius: 6px; }
+  .dia:first-child { background: #1f1f1f; }
+  .dia p { font-size: 11px; font-weight: 800; }
+  .dia .mm { font-size: 13px; margin-top: 2px; }
+  .max { color: #FF4D4D; } .min { color: #9a9a9a; }
+  .vacio { display: flex; align-items: center; justify-content: center; height: 112px; font-size: 13px; color: #cfcfcf; }
+  @media (max-width: 640px) {
+    .curva { display: none; }
+    .cuerpo { gap: 10px; padding: 0 10px; justify-content: space-between; }
+    .temp { font-size: 38px; }
+    .det { display: none; }
+    .dia { width: 52px; }
+    .zocalo .titulo { display: none; }
+  }
+  @media (max-width: 360px) { .dia:nth-child(3) { display: none; } }
+</style>
+</head>
+<body>
+<a class="caja" href="./" target="_blank" rel="noopener" aria-label="Ver el pronóstico completo">
+  <div class="zocalo"><span>VIVE</span><span class="titulo">EL TIEMPO EN LA CIUDAD</span><span class="hora" id="hora"></span></div>
+  <div class="cuerpo" id="cuerpo"><div class="vacio" style="width:100%">Cargando el pronóstico…</div></div>
+</a>
+<script src="clima.js"></script>
+<script>
+(async () => {
+  const cuerpo = document.getElementById("cuerpo");
+  let datos;
+  try { datos = await CLIMA.cargar(); }
+  catch (e) { cuerpo.innerHTML = '<div class="vacio" style="width:100%">Pronóstico no disponible por el momento</div>'; return; }
+
+  const h = CLIMA.horaActual(datos);
+  const dias = CLIMA.diasVigentes(datos).slice(0, 3);
+  const hoy = dias[0];
+  const est = CLIMA.estadoHora(h);
+  document.getElementById("hora").textContent =
+    "ACTUALIZADO " + datos.actualizado.slice(8, 10) + "/" + datos.actualizado.slice(5, 7) + " · " + datos.actualizado.slice(11, 16);
+
+  // Curva de las próximas 24 horas
+  const i0 = datos.horas.indexOf(h);
+  const prox = datos.horas.slice(i0, i0 + 25).filter(x => x.temp !== undefined);
+  let svg = "";
+  if (prox.length > 4) {
+    const W = 360, H = 80, ts = prox.map(x => x.temp), mn = Math.min(...ts) - 2, mx = Math.max(...ts) + 2;
+    const pts = prox.map((x, i) => [i * W / (prox.length - 1), 58 - (x.temp - mn) / (mx - mn) * 44]);
+    const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+    let lab = "";
+    pts.forEach((p, i) => { if (i % 6 === 0) lab +=
+      `<text x="${Math.min(p[0] + 2, W - 26)}" y="${(p[1] - 6).toFixed(1)}" fill="#fff" font-size="11" font-weight="800">${Math.round(prox[i].temp)}°</text>` +
+      `<text x="${Math.min(p[0] + 2, W - 26)}" y="76" fill="#8a8a8a" font-size="10">${prox[i].t.slice(11, 13)}h</text>`; });
+    svg = `<svg class="curva" viewBox="0 0 ${W} ${H}" role="img" aria-label="Temperatura de las próximas horas">
+      <path d="${d} L${W},64 L0,64 Z" fill="#FF0000" fill-opacity="0.18"/>
+      <path d="${d}" fill="none" stroke="#FF0000" stroke-width="2" vector-effect="non-scaling-stroke"/>${lab}</svg>`;
+  }
+
+  const lluviaTxt = hoy ? (hoy.lluvia >= 0.2 ? `LLUVIA <b>${Math.round(hoy.lluvia)} mm</b>` : "SIN LLUVIAS") : "";
+  cuerpo.innerHTML = `
+    <div class="ahora">${CLIMA.icono(est, 24)}<span class="temp">${Math.round(h.temp)}°</span>
+      <div class="det"><div><b>${CLIMA.ICONOS[est].txt}</b></div><div>${lluviaTxt}</div>${h.viento !== undefined ? `<div>VIENTO ${Math.round(h.viento)} KM/H</div>` : ""}</div>
+    </div>
+    ${svg}
+    <div class="dias">${dias.map((d, i) => `
+      <div class="dia"><p>${i === 0 ? "HOY" : CLIMA.corto(d.dia)}</p>${CLIMA.icono(d.estado, 18)}
+        <p class="mm"><span class="max">${d.max}°</span> <span class="min">${d.min}°</span></p></div>`).join("")}
+    </div>`;
+})();
+</script>
+</body>
+</html>
