@@ -188,6 +188,16 @@ Object.assign(CLIMA, (() => {
     ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   }
 
+  let logoProm = null;
+  function cargarLogo() {
+    if (!logoProm) logoProm = new Promise(res => {
+      const im = new Image();
+      im.onload = () => res(im); im.onerror = () => res(null);
+      im.src = "logo-vive-caba.png";
+    });
+    return logoProm;
+  }
+
   // ---------------- placa 1080 x 1920
   async function placa(canvas, datos, d, foto, esHoy) {
     await Promise.all(["800 80px Montserrat", "500 40px Montserrat"].map(f => document.fonts.load(f)));
@@ -203,13 +213,19 @@ Object.assign(CLIMA, (() => {
       ctx.drawImage(foto, (W - foto.width * k) / 2, (H - foto.height * k) / 2, foto.width * k, foto.height * k);
     }
 
-    // Logo VIVE
+    // Logo VIVE CABA (imagen logo-vive-caba.png; si no carga, se escribe "VIVE")
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = "#FF0000"; ctx.font = `800 96px ${F}`;
-    ctx.fillText("VIVE", W / 2, 175);
+    const logo = await cargarLogo();
+    if (logo) {
+      const lw = 190, lh = lw * logo.height / logo.width;
+      ctx.drawImage(logo, (W - lw) / 2, 232 - lh, lw, lh);
+    } else {
+      ctx.fillStyle = "#FF0000"; ctx.font = `800 96px ${F}`;
+      ctx.fillText("VIVE", W / 2, 175);
+    }
 
     // Tarjeta oscura translúcida
-    const cx = 70, cy = 260, cw = W - 140, ch = 1360;
+    const cx = 70, cy = 280, cw = W - 140, ch = 1360;
     ctx.fillStyle = "rgba(10,10,10,0.62)"; rectRedondo(ctx, cx, cy, cw, ch, 56); ctx.fill();
 
     ctx.fillStyle = "#fff"; ctx.font = `800 88px ${F}`;
