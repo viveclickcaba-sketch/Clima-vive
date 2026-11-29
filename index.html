@@ -34,8 +34,38 @@
   .dia p { font-size: 12px; font-weight: 800; margin: 2px 0; }
   .dia .mm { font-size: 15px; }
   .max { color: #FF4D4D; } .min { color: #9a9a9a; }
+  .promos { display: grid; gap: 12px; padding: 4px 12px 16px; }
+  .promo { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; border-radius: 18px; padding: 14px 18px; text-decoration: none; color: #fff; transition: transform .15s; }
+  .promo:hover { transform: translateY(-2px); }
+  .promo .txt { flex: 1; min-width: 200px; }
+  .promo .tag { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; margin: 0 0 3px; }
+  .promo h3 { font-size: 18px; font-weight: 800; line-height: 1.2; margin: 0 0 4px; text-transform: uppercase; }
+  .promo p { font-size: 13px; color: #cfcfcf; margin: 0; line-height: 1.45; font-weight: 500; }
+  .promo .cta { border-radius: 999px; padding: 12px 20px; font-weight: 800; font-size: 14px; white-space: nowrap; }
+  .promo.ofertas { border: 2px solid #FF0000; background: linear-gradient(120deg, rgba(255,0,0,.30), rgba(255,0,0,.05) 65%), #141414; }
+  .promo.ofertas img { height: 64px; width: auto; }
+  .promo.ofertas .tag { color: #FFC233; }
+  .promo.ofertas .cta { background: #FF0000; color: #fff; }
+  .promo.test { border: 2px solid #3cff6a; background: linear-gradient(120deg, rgba(60,255,106,.20), rgba(60,255,106,.03) 65%), #0b120d; }
+  .promo.test img { width: 72px; height: 72px; border-radius: 16px; }
+  .promo.test .tag { color: #6dff6d; }
+  .promo.test .cta { background: #6dff6d; color: #0b120d; }
+  @media (max-width: 640px) { .promo .cta { width: 100%; text-align: center; } }
   .fuente { font-size: 11px; color: #777; padding: 4px 18px 22px; line-height: 1.6; }
   .vacio { padding: 60px 18px; text-align: center; color: #cfcfcf; }
+  .herr { border-top: 4px solid #FF0000; padding: 20px 18px 30px; }
+  .herr h2 { font-size: 16px; font-weight: 800; margin: 0 0 12px; letter-spacing: .5px; }
+  .herr .fila { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .herr button, .herr label.btn { background: #1f1f1f; color: #fff; border: 1px solid #333; border-radius: 6px; padding: 9px 12px; font: 800 12px Montserrat, Arial, sans-serif; cursor: pointer; }
+  .herr button.on { border-color: #FF0000; }
+  .herr button.prim { background: #FF0000; border-color: #FF0000; }
+  .herr .cols { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
+  #lienzo { width: 270px; border-radius: 8px; display: block; background: #222; }
+  #notaTit { width: 100%; background: #1a1a1a; color: #fff; border: 1px solid #333; border-radius: 6px; padding: 10px; font: 800 15px Montserrat, Arial, sans-serif; margin-bottom: 10px; }
+  #notaCuerpo { background: #fff; color: #111; border-radius: 6px; padding: 14px 16px; font: 500 14px/1.6 Arial, sans-serif; min-height: 200px; }
+  #notaCuerpo p { margin: 0 0 10px; }
+  .aviso { font-size: 12px; color: #9a9a9a; margin-top: 8px; min-height: 16px; }
+  @media (max-width: 700px) { .herr .cols { grid-template-columns: 1fr; } }
   @media (max-width: 640px) {
     .top { grid-template-columns: 1fr; gap: 14px; }
     .temp { font-size: 54px; }
@@ -48,6 +78,31 @@
 <div class="pag">
   <div class="zocalo"><span class="logo">VIVE</span><span class="sec">EL TIEMPO EN LA CIUDAD</span><span class="hora" id="hora"></span></div>
   <div id="contenido"><div class="vacio">Cargando el pronóstico…</div></div>
+  <section class="herr" id="herr" hidden>
+    <h2>HERRAMIENTAS DE LA REDACCIÓN</h2>
+    <div class="fila" id="hDias"></div>
+    <div class="cols">
+      <div>
+        <canvas id="lienzo" width="1080" height="1920"></canvas>
+        <div class="fila" style="margin-top:10px">
+          <label class="btn">CAMBIAR FOTO<input type="file" id="foto" accept="image/*" hidden></label>
+          <button id="sinFoto">SIN FOTO</button>
+          <button class="prim" id="bajar">DESCARGAR PNG</button>
+        </div>
+      </div>
+      <div>
+        <h2>NOTA DEL CLIMA</h2>
+        <input id="notaTit" aria-label="Título de la nota">
+        <div id="notaCuerpo" contenteditable="true"></div>
+        <div class="fila" style="margin-top:10px">
+          <button class="prim" id="copiarNota">COPIAR PARA WORDPRESS</button>
+          <button id="copiarTit">COPIAR TÍTULO</button>
+          <button id="copiarTexto">COPIAR TEXTO PLANO</button>
+        </div>
+        <p class="aviso" id="aviso"></p>
+      </div>
+    </div>
+  </section>
 </div>
 <script src="clima.js"></script>
 <script>
@@ -73,6 +128,20 @@
     </div>
     <svg id="grafico" viewBox="0 0 860 170" role="img" aria-label="Pronóstico hora por hora"></svg>
     <div class="dias" id="dias"></div>
+    <div class="promos">
+      <a class="promo ofertas" href="https://viveclickcaba-sketch.github.io/billeteraeconomizadora/" target="_blank" rel="noopener">
+        <img src="https://viveclickcaba-sketch.github.io/billeteraeconomizadora/logo-horizontal.png" alt="VIVE Ofertas del día" loading="lazy">
+        <div class="txt"><p class="tag">AHORRÁ HOY</p><h3>Las promos del día en un solo lugar</h3>
+          <p>Descuentos de bancos, billeteras y comercios, actualizados todos los días.</p></div>
+        <span class="cta">VER PROMOS →</span>
+      </a>
+      <a class="promo test" href="https://testpolitico.pages.dev/rapido/?ref=SVWYXTE8" target="_blank" rel="noopener">
+        <img src="https://testpolitico.pages.dev/logo.png" alt="Test Político" loading="lazy">
+        <div class="txt"><p class="tag">TEST POLÍTICO</p><h3>¿Qué alien político sos?</h3>
+          <p>Adiviná quién dijo cada frase, sin nombres ni partidos. Gratis · 3 minutos.</p></div>
+        <span class="cta">JUGAR AHORA →</span>
+      </a>
+    </div>
     <p class="fuente">Fuente: Servicio Meteorológico Nacional (SMN), pronóstico numérico WRF. Datos abiertos con licencia CC BY 2.5 AR.
       Pronóstico para la Ciudad de Buenos Aires, se actualiza automáticamente.</p>`;
 
@@ -134,6 +203,53 @@
     b.classList.add("on"); var_ = b.dataset.k; grafico();
   });
   mostrar();
+
+  // ---------------- Herramientas de la redacción (se abren con #placas)
+  const herr = document.getElementById("herr");
+  const ver = () => { herr.hidden = location.hash !== "#placas"; if (!herr.hidden) generar(); };
+  let hSel = 0, foto = null;
+  const lienzo = document.getElementById("lienzo"), aviso = document.getElementById("aviso");
+  const avisar = (t) => { aviso.textContent = t; setTimeout(() => { if (aviso.textContent === t) aviso.textContent = ""; }, 3000); };
+  document.getElementById("hDias").innerHTML = dias.map((d, i) =>
+    `<button data-i="${i}">${i === 0 ? "HOY" : i === 1 ? "MAÑANA" : d.dia.toUpperCase()}</button>`).join("");
+  document.querySelectorAll("#hDias button").forEach(b => b.onclick = () => { hSel = +b.dataset.i; generar(); });
+
+  async function generar() {
+    document.querySelectorAll("#hDias button").forEach((b, i) => b.classList.toggle("on", i === hSel));
+    await CLIMA.placa(lienzo, datos, dias[hSel], foto, hSel === 0);
+    const n = CLIMA.nota(datos, dias, hSel);
+    document.getElementById("notaTit").value = n.titulo;
+    document.getElementById("notaCuerpo").innerHTML = n.html;
+  }
+  document.getElementById("foto").onchange = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const img = new Image();
+    img.onload = () => { foto = img; generar(); };
+    img.src = URL.createObjectURL(f);
+    e.target.value = "";
+  };
+  document.getElementById("sinFoto").onclick = () => { foto = null; generar(); };
+  document.getElementById("bajar").onclick = () => lienzo.toBlob(b => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b); a.download = `vive-clima-${dias[hSel].fecha}.png`; a.click();
+  }, "image/png");
+
+  async function copiar(html, texto, msj) {
+    try {
+      if (html && window.ClipboardItem) {
+        await navigator.clipboard.write([new ClipboardItem({
+          "text/html": new Blob([html], { type: "text/html" }),
+          "text/plain": new Blob([texto], { type: "text/plain" }) })]);
+      } else await navigator.clipboard.writeText(texto);
+      avisar(msj);
+    } catch (e) { avisar("No se pudo copiar. Seleccioná el texto y copialo a mano."); }
+  }
+  const cuerpo = document.getElementById("notaCuerpo");
+  document.getElementById("copiarNota").onclick = () => copiar(cuerpo.innerHTML, cuerpo.innerText, "Nota copiada: pegala en el editor de WordPress");
+  document.getElementById("copiarTexto").onclick = () => copiar(null, cuerpo.innerText, "Texto copiado");
+  document.getElementById("copiarTit").onclick = () => copiar(null, document.getElementById("notaTit").value, "Título copiado");
+  window.addEventListener("hashchange", ver);
+  ver();
 })();
 </script>
 </body>
