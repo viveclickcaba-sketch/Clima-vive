@@ -24,6 +24,13 @@
   .desc { font-size: 14px; line-height: 1.6; color: #d0d0d0; font-weight: 500; }
   .desc b { color: #fff; font-weight: 800; }
   .extra { font-size: 12px; color: #9a9a9a; margin-top: 8px; }
+  .pron { padding: 0 18px 18px; }
+  .pron h2 { font-size: 12px; font-weight: 800; color: #FF0000; letter-spacing: 1px; margin: 0 0 8px; }
+  .pron .texto p { font-size: 14px; line-height: 1.65; color: #d0d0d0; margin: 0 0 8px; font-weight: 500; }
+  .pron .texto b { color: #fff; font-weight: 800; }
+  .consejos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 14px; }
+  .consejo { background: #1a1a1a; border-radius: 8px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; font-size: 13px; line-height: 1.4; font-weight: 500; }
+  .consejo i { font-size: 22px; flex-shrink: 0; }
   .tabs { display: flex; gap: 4px; padding: 0 12px; border-bottom: 1px solid #262626; }
   .tabs button { background: none; border: none; color: #9a9a9a; font: 800 12px Montserrat, Arial, sans-serif; padding: 10px; border-bottom: 2px solid transparent; cursor: pointer; letter-spacing: .5px; }
   .tabs button.on { color: #fff; border-bottom-color: #FF0000; }
@@ -123,6 +130,12 @@
       <div class="ahora"><span id="ic"></span><div><span class="temp" id="tp"></span><small id="tpl"></small></div></div>
       <div><h1 id="tit"></h1><p class="desc" id="desc"></p><p class="extra" id="extra"></p></div>
     </div>
+    <div class="pron">
+      <h2 id="pronTit">EL PRONÓSTICO DE HOY</h2>
+      <div class="texto" id="pronTexto"></div>
+      <h2 style="margin-top:14px">QUÉ TENER EN CUENTA</h2>
+      <div class="consejos" id="consejos"></div>
+    </div>
     <div class="tabs" role="tablist">
       <button class="on" data-k="temp">TEMPERATURA</button><button data-k="lluvia">LLUVIA</button><button data-k="viento">VIENTO</button>
     </div>
@@ -190,6 +203,10 @@
     if (d.viento_max) ex.push(`Viento máx. ${d.viento_max} km/h`);
     if (hoy && h.hum !== undefined) ex.push(`Humedad ${Math.round(h.hum)}%`);
     document.getElementById("extra").textContent = ex.join(" · ");
+    document.getElementById("pronTit").textContent = sel === 0 ? "EL PRONÓSTICO DE HOY" : sel === 1 ? "EL PRONÓSTICO DE MAÑANA" : "EL PRONÓSTICO DEL " + d.dia.toUpperCase();
+    document.getElementById("pronTexto").innerHTML = CLIMA.nota(datos, dias, sel, true).html;
+    document.getElementById("consejos").innerHTML = CLIMA.consejos(datos, dias, sel)
+      .map(c => `<div class="consejo"><i class="ti ${c.i}" style="color:${c.col}" aria-hidden="true"></i>${c.t}</div>`).join("");
     document.querySelectorAll(".dia").forEach((b, i) => b.classList.toggle("on", i === sel));
     grafico();
   }

@@ -306,7 +306,7 @@ Object.assign(CLIMA, (() => {
     return `se espera una jornada ${sensacion(d.max)} y sin lluvias`;
   }
 
-  function nota(datos, dias, idx) {
+  function nota(datos, dias, idx, publica) {
     const d = dias[idx], r = resumen(datos, d), fr = franjas(r.hs);
     const b = (t) => `<b>${t}</b>`;
     const cuando = idx === 0 ? `este ${b(fechaLarga(d))}` : idx === 1 ? `mañana, ${b(fechaLarga(d))},` : `el ${b(fechaLarga(d))}`;
@@ -344,17 +344,47 @@ Object.assign(CLIMA, (() => {
     if (r.hum !== null) extra.push(`la humedad rondará el ${r.hum}%`);
     if (extra.length) p.push(extra.map(cap).join(". ") + ".");
 
-    const resto = dias.slice(idx + 1);
+    const resto = publica ? [] : dias.slice(idx + 1);
     if (resto.length) {
       p.push(`${b("Cómo sigue:")}`);
       resto.forEach(x => p.push(`${b(cap(x.dia) + ":")} ${cap(estadoTexto(x))}. Mínima de ${x.min}° y máxima de ${x.max}°.`));
     }
-    p.push(`<i>Fuente: Servicio Meteorológico Nacional (SMN).</i>`);
+    if (!publica) p.push(`<i>Fuente: Servicio Meteorológico Nacional (SMN).</i>`);
 
     const html = p.map(x => `<p>${x}</p>`).join("\n");
     const texto = p.map(x => x.replace(/<[^>]+>/g, "")).join("\n\n");
     return { titulo, html, texto };
   }
 
-  return { placa, nota, fechaCorta };
+  // ---------------- consejos automáticos para la página pública
+  function consejos(datos, dias, idx) {
+    const d = dias[idx], sig = dias[idx + 1], fr = franjas(horasDe(datos, d.fecha));
+    const c = [];
+    const add = (i, col, t) => c.push({ i, col, t });
+    const lluvia = d.estado === "lluvia" || d.estado === "tormenta";
+    if (lluvia) {
+      const suma = (hs) => hs.reduce((s, h) => s + (h.lluvia || 0), 0);
+      const fs = [["la mañana", suma(fr.manana)], ["la tarde", suma(fr.tarde)], ["la noche", suma(fr.noche)]].sort((x, y) => y[1] - x[1]);
+      add("ti-umbrella", "#9fc4ff", `Llevá paraguas: las lluvias se concentran durante ${fs[0][0]}.`);
+      if (d.estado === "tormenta") add("ti-alert-triangle", "#FFC233", "Lluvias fuertes: evitá circular por calles que suelen anegarse.");
+    } else if (d.estado === "lloviznas") add("ti-umbrella", "#9fc4ff", "Puede lloviznar: un paraguas chico no está de más.");
+    if (d.max >= 28) add("ti-droplet", "#7FB2FF", "Tomá agua seguido, aunque no tengas sed.");
+    if (d.max >= 30 && !lluvia) add("ti-sun", "#FFC233", "Evitá el sol directo entre las 11 y las 16.");
+    else if (d.max >= 26 && d.estado === "soleado") add("ti-sun", "#FFC233", "Si vas a estar al aire libre, usá protector solar.");
+    if (d.min <= 10) add("ti-jacket", "#cfcfcf", "Abrigate bien a la mañana y a la noche.");
+    if (d.max - d.min >= 12) add("ti-shirt", "#cfcfcf", "Mucha diferencia entre la mañana y la tarde: vestite en capas.");
+    if (d.viento_max && d.viento_max >= 35) add("ti-wind", "#cfcfcf", "Viento fuerte: cuidado con objetos sueltos en balcones y terrazas.");
+    if (sig) {
+      const cuando = idx === 0 ? "Mañana" : cap(sig.dia);
+      const llSig = sig.estado === "lluvia" || sig.estado === "tormenta";
+      if (llSig && !lluvia) add("ti-cloud-rain", "#9fc4ff", `${cuando} llegan las lluvias: tené el paraguas a mano.`);
+      else if (!llSig && lluvia) add("ti-sun", "#FFC233", `${cuando} vuelve el tiempo seco.`);
+      if (sig.max - d.max >= 5) add("ti-temperature-plus", "#FF4D4D", `${cuando} sube la temperatura: máxima de ${sig.max}°.`);
+      else if (d.max - sig.max >= 5) add("ti-temperature-minus", "#7FB2FF", `${cuando} refresca: máxima de ${sig.max}°.`);
+    }
+    if (!c.length) add("ti-mood-smile", "#6dff6d", "Buen día para actividades al aire libre.");
+    return c.slice(0, 4);
+  }
+
+  return { placa, nota, fechaCorta, consejos };
 })());
