@@ -1,26 +1,16 @@
 {
- "actualizado": "2026-11-29T22:56",
- "corrida": "2026-11-29 12 UTC",
+ "actualizado": "2026-11-30T08:26",
+ "corrida": "2026-11-30 00 UTC",
  "fuente": "Servicio Meteorológico Nacional (SMN) - pronóstico WRF, licencia CC BY 2.5 AR",
  "lugar": "Ciudad de Buenos Aires",
  "dias": [
   {
-   "fecha": "2026-11-29",
-   "dia": "domingo",
-   "min": 24,
-   "max": 32,
-   "lluvia": 0.0,
-   "viento_max": 14,
-   "estado": "soleado",
-   "horas_con_datos": 15
-  },
-  {
    "fecha": "2026-11-30",
    "dia": "lunes",
-   "min": 22,
+   "min": 20,
    "max": 32,
    "lluvia": 0.0,
-   "viento_max": 20,
+   "viento_max": 19,
    "estado": "soleado",
    "horas_con_datos": 24
   },
@@ -28,11 +18,21 @@
    "fecha": "2026-12-01",
    "dia": "martes",
    "min": 22,
-   "max": 29,
-   "lluvia": 38.3,
-   "viento_max": 27,
-   "estado": "tormenta",
+   "max": 28,
+   "lluvia": 4.9,
+   "viento_max": 19,
+   "estado": "lluvia",
    "horas_con_datos": 24
+  },
+  {
+   "fecha": "2026-12-02",
+   "dia": "miércoles",
+   "min": 16,
+   "max": 23,
+   "lluvia": 3.8,
+   "viento_max": 40,
+   "estado": "lluvia",
+   "horas_con_datos": 22
   }
  ],
  "horas": [
@@ -134,494 +134,593 @@
   },
   {
    "t": "2026-11-29T21:00",
-   "temp": 24.8,
+   "temp": 26.5,
    "lluvia": 0.0,
-   "viento": 14.0,
-   "dir": 94.6,
-   "hum": 65.0
+   "viento": 18.3,
+   "dir": 95.1,
+   "hum": 57.5
   },
   {
    "t": "2026-11-29T22:00",
-   "temp": 24.2,
+   "temp": 24.6,
    "lluvia": 0.0,
-   "viento": 12.7,
-   "dir": 89.2,
-   "hum": 71.7
+   "viento": 15.6,
+   "dir": 89.6,
+   "hum": 72.2
   },
   {
    "t": "2026-11-29T23:00",
-   "temp": 23.6,
+   "temp": 23.9,
    "lluvia": 0.0,
-   "viento": 7.3,
-   "dir": 82.6,
-   "hum": 79.6
+   "viento": 14.2,
+   "dir": 81.4,
+   "hum": 75.4
   },
   {
    "t": "2026-11-30T00:00",
-   "temp": 23.7,
+   "temp": 22.8,
    "lluvia": 0.0,
-   "viento": 9.6,
-   "dir": 51.3,
-   "hum": 68.4
+   "viento": 8.9,
+   "dir": 64.8,
+   "hum": 84.8
   },
   {
    "t": "2026-11-30T01:00",
-   "temp": 23.6,
+   "temp": 22.3,
    "lluvia": 0.0,
-   "viento": 9.6,
-   "dir": 38.8,
-   "hum": 53.3
+   "viento": 10.5,
+   "dir": 38.7,
+   "hum": 75.9
   },
   {
    "t": "2026-11-30T02:00",
-   "temp": 23.1,
+   "temp": 22.2,
    "lluvia": 0.0,
-   "viento": 10.4,
-   "dir": 31.2,
-   "hum": 52.5
+   "viento": 12.9,
+   "dir": 24.1,
+   "hum": 68.1
   },
   {
    "t": "2026-11-30T03:00",
-   "temp": 22.5,
+   "temp": 22.0,
    "lluvia": 0.0,
-   "viento": 10.3,
-   "dir": 20.5,
-   "hum": 60.6
+   "viento": 14.6,
+   "dir": 21.5,
+   "hum": 71.0
   },
   {
    "t": "2026-11-30T04:00",
-   "temp": 22.3,
+   "temp": 21.2,
    "lluvia": 0.0,
-   "viento": 13.2,
-   "dir": 20.3,
-   "hum": 66.5
+   "viento": 12.5,
+   "dir": 12.7,
+   "hum": 78.9
   },
   {
    "t": "2026-11-30T05:00",
-   "temp": 21.7,
+   "temp": 20.6,
    "lluvia": 0.0,
-   "viento": 11.8,
-   "dir": 20.5,
-   "hum": 71.9
+   "viento": 10.9,
+   "dir": 11.3,
+   "hum": 84.1
   },
   {
    "t": "2026-11-30T06:00",
-   "temp": 21.7,
+   "temp": 20.5,
    "lluvia": 0.0,
-   "viento": 11.3,
-   "dir": 19.1,
-   "hum": 75.6
+   "viento": 9.4,
+   "dir": 6.9,
+   "hum": 86.0
   },
   {
    "t": "2026-11-30T07:00",
-   "temp": 22.5,
+   "temp": 22.0,
    "lluvia": 0.0,
-   "viento": 12.2,
-   "dir": 13.0,
-   "hum": 74.1
+   "viento": 11.9,
+   "dir": 15.8,
+   "hum": 79.1
   },
   {
    "t": "2026-11-30T08:00",
-   "temp": 23.2,
+   "temp": 22.8,
    "lluvia": 0.0,
-   "viento": 13.1,
-   "dir": 14.8,
-   "hum": 71.4
+   "viento": 12.3,
+   "dir": 9.9,
+   "hum": 75.4
   },
   {
    "t": "2026-11-30T09:00",
-   "temp": 24.7,
+   "temp": 24.3,
    "lluvia": 0.0,
-   "viento": 14.0,
-   "dir": 12.2,
-   "hum": 64.7
+   "viento": 13.5,
+   "dir": 12.1,
+   "hum": 66.9
   },
   {
    "t": "2026-11-30T10:00",
-   "temp": 26.8,
+   "temp": 26.0,
    "lluvia": 0.0,
-   "viento": 13.9,
-   "dir": 11.8,
-   "hum": 54.7
+   "viento": 14.1,
+   "dir": 10.5,
+   "hum": 57.7
   },
   {
    "t": "2026-11-30T11:00",
-   "temp": 28.3,
+   "temp": 27.9,
    "lluvia": 0.0,
-   "viento": 13.2,
-   "dir": 12.5,
-   "hum": 48.6
+   "viento": 14.0,
+   "dir": 13.0,
+   "hum": 45.9
   },
   {
    "t": "2026-11-30T12:00",
-   "temp": 29.7,
+   "temp": 29.6,
    "lluvia": 0.0,
-   "viento": 11.2,
-   "dir": 18.0,
-   "hum": 45.0
+   "viento": 12.2,
+   "dir": 16.3,
+   "hum": 43.1
   },
   {
    "t": "2026-11-30T13:00",
    "temp": 30.6,
    "lluvia": 0.0,
-   "viento": 10.0,
-   "dir": 33.4,
-   "hum": 42.9
+   "viento": 10.9,
+   "dir": 27.0,
+   "hum": 41.8
   },
   {
    "t": "2026-11-30T14:00",
-   "temp": 31.5,
+   "temp": 31.1,
    "lluvia": 0.0,
-   "viento": 9.6,
-   "dir": 38.3,
-   "hum": 39.4
+   "viento": 10.5,
+   "dir": 32.8,
+   "hum": 40.3
   },
   {
    "t": "2026-11-30T15:00",
-   "temp": 32.3,
+   "temp": 32.1,
    "lluvia": 0.0,
-   "viento": 6.7,
-   "dir": 47.2,
-   "hum": 29.9
+   "viento": 9.0,
+   "dir": 35.2,
+   "hum": 33.4
   },
   {
    "t": "2026-11-30T16:00",
-   "temp": 31.0,
+   "temp": 31.3,
    "lluvia": 0.0,
-   "viento": 10.8,
-   "dir": 85.2,
-   "hum": 41.9
+   "viento": 10.3,
+   "dir": 67.9,
+   "hum": 39.6
   },
   {
    "t": "2026-11-30T17:00",
-   "temp": 30.4,
+   "temp": 29.6,
    "lluvia": 0.0,
-   "viento": 12.8,
-   "dir": 86.3,
-   "hum": 40.9
+   "viento": 14.1,
+   "dir": 83.3,
+   "hum": 44.3
   },
   {
    "t": "2026-11-30T18:00",
-   "temp": 29.2,
+   "temp": 28.6,
    "lluvia": 0.0,
-   "viento": 14.2,
-   "dir": 86.5,
-   "hum": 47.0
+   "viento": 16.4,
+   "dir": 79.7,
+   "hum": 53.0
   },
   {
    "t": "2026-11-30T19:00",
    "temp": 26.9,
    "lluvia": 0.0,
-   "viento": 19.5,
-   "dir": 85.4,
-   "hum": 56.9
+   "viento": 17.2,
+   "dir": 80.8,
+   "hum": 58.2
   },
   {
    "t": "2026-11-30T20:00",
-   "temp": 25.5,
+   "temp": 25.6,
    "lluvia": 0.0,
-   "viento": 14.0,
-   "dir": 90.5,
-   "hum": 63.2
+   "viento": 18.8,
+   "dir": 81.7,
+   "hum": 62.7
   },
   {
    "t": "2026-11-30T21:00",
    "temp": 25.1,
    "lluvia": 0.0,
-   "viento": 10.3,
-   "dir": 104.9,
-   "hum": 62.8
+   "viento": 15.0,
+   "dir": 89.7,
+   "hum": 64.4
   },
   {
    "t": "2026-11-30T22:00",
-   "temp": 24.2,
+   "temp": 25.0,
    "lluvia": 0.0,
-   "viento": 11.3,
-   "dir": 99.5,
-   "hum": 74.1
+   "viento": 17.7,
+   "dir": 95.6,
+   "hum": 67.6
   },
   {
    "t": "2026-11-30T23:00",
    "temp": 24.2,
    "lluvia": 0.0,
-   "viento": 9.7,
-   "dir": 62.0,
-   "hum": 77.5
+   "viento": 13.8,
+   "dir": 91.6,
+   "hum": 76.3
   },
   {
    "t": "2026-12-01T00:00",
-   "temp": 25.7,
+   "temp": 23.7,
    "lluvia": 0.0,
-   "viento": 10.1,
-   "dir": 27.5,
-   "hum": 50.0
+   "viento": 9.5,
+   "dir": 58.2,
+   "hum": 78.7
   },
   {
    "t": "2026-12-01T01:00",
-   "temp": 25.2,
+   "temp": 23.8,
    "lluvia": 0.0,
-   "viento": 9.8,
-   "dir": 23.8,
-   "hum": 43.9
+   "viento": 9.1,
+   "dir": 27.2,
+   "hum": 62.5
   },
   {
    "t": "2026-12-01T02:00",
-   "temp": 24.9,
+   "temp": 23.2,
    "lluvia": 0.0,
-   "viento": 8.5,
-   "dir": 18.3,
-   "hum": 47.6
+   "viento": 6.8,
+   "dir": 12.4,
+   "hum": 60.9
   },
   {
    "t": "2026-12-01T03:00",
-   "temp": 24.3,
+   "temp": 23.1,
    "lluvia": 0.0,
-   "viento": 6.8,
-   "dir": 22.1,
-   "hum": 54.9
+   "viento": 8.3,
+   "dir": 11.7,
+   "hum": 59.4
   },
   {
    "t": "2026-12-01T04:00",
-   "temp": 24.1,
+   "temp": 22.8,
    "lluvia": 0.0,
-   "viento": 10.1,
-   "dir": 23.6,
-   "hum": 55.9
+   "viento": 9.1,
+   "dir": 24.6,
+   "hum": 61.8
   },
   {
    "t": "2026-12-01T05:00",
-   "temp": 23.7,
+   "temp": 22.8,
    "lluvia": 0.0,
-   "viento": 12.0,
-   "dir": 19.3,
-   "hum": 64.8
+   "viento": 12.6,
+   "dir": 16.0,
+   "hum": 68.6
   },
   {
    "t": "2026-12-01T06:00",
-   "temp": 23.9,
+   "temp": 23.0,
    "lluvia": 0.0,
-   "viento": 13.8,
-   "dir": 13.3,
-   "hum": 69.9
+   "viento": 13.7,
+   "dir": 18.4,
+   "hum": 75.4
   },
   {
    "t": "2026-12-01T07:00",
-   "temp": 24.7,
+   "temp": 23.9,
    "lluvia": 0.0,
-   "viento": 15.5,
-   "dir": 9.1,
-   "hum": 67.7
+   "viento": 15.4,
+   "dir": 13.0,
+   "hum": 72.3
   },
   {
    "t": "2026-12-01T08:00",
-   "temp": 25.3,
+   "temp": 24.7,
    "lluvia": 0.0,
-   "viento": 14.0,
-   "dir": 351.9,
-   "hum": 65.4
+   "viento": 16.2,
+   "dir": 6.2,
+   "hum": 68.4
   },
   {
    "t": "2026-12-01T09:00",
-   "temp": 27.5,
+   "temp": 26.9,
    "lluvia": 0.0,
-   "viento": 4.4,
-   "dir": 251.0,
-   "hum": 46.3
+   "viento": 11.0,
+   "dir": 252.1,
+   "hum": 51.7
   },
   {
    "t": "2026-12-01T10:00",
-   "temp": 28.5,
+   "temp": 27.4,
    "lluvia": 0.0,
-   "viento": 0.9,
-   "dir": 293.5,
-   "hum": 40.1
+   "viento": 10.9,
+   "dir": 220.4,
+   "hum": 37.4
   },
   {
    "t": "2026-12-01T11:00",
-   "temp": 29.3,
+   "temp": 28.1,
    "lluvia": 0.0,
-   "viento": 0.0,
-   "dir": 291.0,
-   "hum": 37.7
+   "viento": 19.2,
+   "dir": 188.9,
+   "hum": 41.6
   },
   {
    "t": "2026-12-01T12:00",
-   "temp": 26.9,
-   "lluvia": 1.9,
-   "viento": 0.0,
-   "dir": 338.0,
-   "hum": 51.9
+   "temp": 23.2,
+   "lluvia": 3.9,
+   "viento": 15.5,
+   "dir": 246.7,
+   "hum": 73.9
   },
   {
    "t": "2026-12-01T13:00",
-   "temp": 22.4,
-   "lluvia": 19.4,
-   "viento": 8.8,
-   "dir": 323.3,
-   "hum": 84.9
+   "temp": 23.9,
+   "lluvia": 0.8,
+   "viento": 16.8,
+   "dir": 221.5,
+   "hum": 70.6
   },
   {
    "t": "2026-12-01T14:00",
-   "temp": 22.5,
-   "lluvia": 16.0,
-   "viento": 18.4,
-   "dir": 196.9,
-   "hum": 78.4
+   "temp": 24.7,
+   "lluvia": 0.1,
+   "viento": 18.6,
+   "dir": 168.7,
+   "hum": 60.7
   },
   {
    "t": "2026-12-01T15:00",
-   "temp": 24.2,
-   "lluvia": 1.0,
-   "viento": 19.8,
-   "dir": 174.1,
-   "hum": 63.2
+   "temp": 26.6,
+   "lluvia": 0.0,
+   "viento": 15.2,
+   "dir": 160.0,
+   "hum": 50.8
   },
   {
    "t": "2026-12-01T16:00",
-   "temp": 26.6,
+   "temp": 26.7,
    "lluvia": 0.0,
-   "viento": 14.9,
-   "dir": 174.0,
-   "hum": 49.9
+   "viento": 7.7,
+   "dir": 148.4,
+   "hum": 49.7
   },
   {
    "t": "2026-12-01T17:00",
-   "temp": 27.1,
+   "temp": 26.5,
    "lluvia": 0.0,
-   "viento": 9.0,
-   "dir": 190.5,
-   "hum": 47.1
+   "viento": 9.9,
+   "dir": 91.0,
+   "hum": 50.7
   },
   {
    "t": "2026-12-01T18:00",
-   "temp": 27.9,
+   "temp": 25.5,
    "lluvia": 0.0,
-   "viento": 6.8,
-   "dir": 220.8,
-   "hum": 44.2
+   "viento": 13.1,
+   "dir": 70.0,
+   "hum": 58.5
   },
   {
    "t": "2026-12-01T19:00",
-   "temp": 28.2,
+   "temp": 23.9,
    "lluvia": 0.0,
-   "viento": 7.7,
-   "dir": 212.2,
-   "hum": 42.1
+   "viento": 16.1,
+   "dir": 72.7,
+   "hum": 67.2
   },
   {
    "t": "2026-12-01T20:00",
-   "temp": 27.9,
+   "temp": 23.0,
    "lluvia": 0.0,
-   "viento": 4.8,
-   "dir": 201.1,
-   "hum": 41.0
+   "viento": 16.8,
+   "dir": 64.0,
+   "hum": 74.6
   },
   {
    "t": "2026-12-01T21:00",
-   "temp": 24.6,
+   "temp": 22.5,
    "lluvia": 0.0,
-   "viento": 25.5,
-   "dir": 128.6,
-   "hum": 65.3
+   "viento": 13.4,
+   "dir": 58.5,
+   "hum": 78.7
   },
   {
    "t": "2026-12-01T22:00",
-   "temp": 23.4,
+   "temp": 22.2,
    "lluvia": 0.0,
-   "viento": 0.0,
-   "dir": 111.1,
-   "hum": 73.1
+   "viento": 8.4,
+   "dir": 70.1,
+   "hum": 79.7
   },
   {
    "t": "2026-12-01T23:00",
-   "temp": 24.4,
-   "lluvia": 0.0,
-   "viento": 27.4,
-   "dir": 180.6,
-   "hum": 61.3
+   "temp": 22.4,
+   "lluvia": 0.1,
+   "viento": 6.9,
+   "dir": 108.1,
+   "hum": 81.5
   },
   {
    "t": "2026-12-02T00:00",
-   "temp": 21.8,
-   "lluvia": 0.0,
-   "viento": 29.6,
-   "dir": 173.3,
-   "hum": 62.7
+   "temp": 19.7,
+   "lluvia": 3.8,
+   "viento": 10.6,
+   "dir": 304.0,
+   "hum": 79.3
   },
   {
    "t": "2026-12-02T01:00",
-   "temp": 20.0,
+   "temp": 21.8,
    "lluvia": 0.0,
-   "viento": 30.8,
-   "dir": 171.7,
-   "hum": 69.0
+   "viento": 22.2,
+   "dir": 237.6,
+   "hum": 70.5
   },
   {
    "t": "2026-12-02T02:00",
-   "temp": 19.0,
+   "temp": 20.9,
    "lluvia": 0.0,
-   "viento": 31.1,
-   "dir": 178.3,
-   "hum": 70.3
+   "viento": 28.5,
+   "dir": 234.3,
+   "hum": 82.2
   },
   {
    "t": "2026-12-02T03:00",
-   "temp": 17.8,
+   "temp": 20.1,
    "lluvia": 0.0,
-   "viento": 30.9,
+   "viento": 39.7,
    "dir": 181.0,
-   "hum": 68.2
+   "hum": 73.0
   },
   {
    "t": "2026-12-02T04:00",
-   "temp": 16.2,
+   "temp": 19.0,
    "lluvia": 0.0,
-   "viento": 34.0,
-   "dir": 178.4,
-   "hum": 68.7
+   "viento": 36.4,
+   "dir": 176.5,
+   "hum": 67.7
   },
   {
    "t": "2026-12-02T05:00",
-   "temp": 14.7,
+   "temp": 18.3,
    "lluvia": 0.0,
-   "viento": 35.2,
-   "dir": 176.5,
-   "hum": 71.9
+   "viento": 35.9,
+   "dir": 176.6,
+   "hum": 69.0
   },
   {
    "t": "2026-12-02T06:00",
-   "temp": 14.1,
+   "temp": 17.0,
    "lluvia": 0.0,
-   "viento": 30.5,
-   "dir": 173.9,
-   "hum": 72.0
+   "viento": 34.5,
+   "dir": 174.4,
+   "hum": 70.8
   },
   {
    "t": "2026-12-02T07:00",
-   "temp": 14.0,
+   "temp": 16.4,
    "lluvia": 0.0,
-   "viento": 24.6,
-   "dir": 169.6,
-   "hum": 68.7
+   "viento": 35.6,
+   "dir": 171.2,
+   "hum": 69.8
   },
   {
    "t": "2026-12-02T08:00",
-   "temp": 15.0,
+   "temp": 16.8,
    "lluvia": 0.0,
-   "viento": 25.8,
-   "dir": 166.2,
-   "hum": 57.3
+   "viento": 31.7,
+   "dir": 167.3,
+   "hum": 56.7
   },
   {
    "t": "2026-12-02T09:00",
-   "temp": 16.0,
+   "temp": 17.7,
    "lluvia": 0.0,
-   "viento": 20.6,
-   "dir": 164.6,
-   "hum": 50.4
+   "viento": 26.6,
+   "dir": 166.8,
+   "hum": 53.7
+  },
+  {
+   "t": "2026-12-02T10:00",
+   "temp": 18.7,
+   "lluvia": 0.0,
+   "viento": 25.9,
+   "dir": 166.2,
+   "hum": 47.7
+  },
+  {
+   "t": "2026-12-02T11:00",
+   "temp": 19.8,
+   "lluvia": 0.0,
+   "viento": 21.9,
+   "dir": 166.8,
+   "hum": 43.5
+  },
+  {
+   "t": "2026-12-02T12:00",
+   "temp": 21.2,
+   "lluvia": 0.0,
+   "viento": 21.2,
+   "dir": 162.6,
+   "hum": 33.2
+  },
+  {
+   "t": "2026-12-02T13:00",
+   "temp": 21.9,
+   "lluvia": 0.0,
+   "viento": 19.0,
+   "dir": 159.0,
+   "hum": 27.0
+  },
+  {
+   "t": "2026-12-02T14:00",
+   "temp": 22.6,
+   "lluvia": 0.0,
+   "viento": 16.2,
+   "dir": 155.6,
+   "hum": 23.7
+  },
+  {
+   "t": "2026-12-02T15:00",
+   "temp": 23.0,
+   "lluvia": 0.0,
+   "viento": 13.4,
+   "dir": 147.4,
+   "hum": 23.0
+  },
+  {
+   "t": "2026-12-02T16:00",
+   "temp": 22.4,
+   "lluvia": 0.0,
+   "viento": 15.2,
+   "dir": 89.3,
+   "hum": 33.2
+  },
+  {
+   "t": "2026-12-02T17:00",
+   "temp": 20.2,
+   "lluvia": 0.0,
+   "viento": 17.2,
+   "dir": 76.8,
+   "hum": 51.3
+  },
+  {
+   "t": "2026-12-02T18:00",
+   "temp": 19.5,
+   "lluvia": 0.0,
+   "viento": 17.2,
+   "dir": 79.4,
+   "hum": 55.2
+  },
+  {
+   "t": "2026-12-02T19:00",
+   "temp": 18.8,
+   "lluvia": 0.0,
+   "viento": 16.9,
+   "dir": 79.9,
+   "hum": 54.3
+  },
+  {
+   "t": "2026-12-02T20:00",
+   "temp": 18.1,
+   "lluvia": 0.0,
+   "viento": 16.9,
+   "dir": 85.7,
+   "hum": 59.5
+  },
+  {
+   "t": "2026-12-02T21:00",
+   "temp": 17.7,
+   "lluvia": 0.0,
+   "viento": 19.1,
+   "dir": 93.2,
+   "hum": 64.6
   }
  ],
  "variables": [
+  "SMOIS",
+  "TSLB",
+  "Lambert_Conformal",
   "ACLWDNB",
   "ACLWUPB",
   "ACSWDNB",
@@ -631,9 +730,6 @@
   "T2",
   "dirViento10",
   "magViento10",
-  "Lambert_Conformal",
-  "SMOIS",
-  "TSLB",
   "PP"
  ]
 }
