@@ -71,6 +71,15 @@
   #notaTit { width: 100%; background: #1a1a1a; color: #fff; border: 1px solid #333; border-radius: 6px; padding: 10px; font: 800 15px Montserrat, Arial, sans-serif; margin-bottom: 10px; }
   #notaCuerpo { background: #fff; color: #111; border-radius: 6px; padding: 14px 16px; font: 500 14px/1.6 Arial, sans-serif; min-height: 200px; }
   #notaCuerpo p { margin: 0 0 10px; }
+  .editor { margin-top: 12px; background: #151515; border: 1px solid #262626; border-radius: 8px; padding: 10px 12px; }
+  .editor h3 { font-size: 11px; font-weight: 800; color: #FF0000; letter-spacing: 1px; margin: 8px 0 6px; }
+  .editor h3:first-child { margin-top: 0; }
+  .editor .ed { display: flex; gap: 5px; align-items: center; margin-bottom: 6px; font-size: 11px; font-weight: 800; }
+  .editor .ed span { width: 52px; flex-shrink: 0; color: #cfcfcf; }
+  .editor select { flex: 1; min-width: 0; }
+  .editor input, .editor select { background: #0e0e0e; color: #fff; border: 1px solid #333; border-radius: 6px; padding: 5px 6px; font: 500 13px Montserrat, Arial, sans-serif; }
+  .editor input[type=number] { width: 46px; flex-shrink: 0; padding: 5px 4px; }
+  .editor input.fecha { width: 100%; }
   .aviso { font-size: 12px; color: #9a9a9a; margin-top: 8px; min-height: 16px; }
   @media (max-width: 700px) { .herr .cols { grid-template-columns: 1fr; } }
   @media (max-width: 640px) {
@@ -96,6 +105,7 @@
           <button id="sinFoto">SIN FOTO</button>
           <button class="prim" id="bajar">DESCARGAR PNG</button>
         </div>
+        <div class="editor" id="editor"></div>
       </div>
       <div>
         <h2>NOTA DEL CLIMA</h2>
@@ -231,9 +241,34 @@
     `<button data-i="${i}">${i === 0 ? "HOY" : i === 1 ? "MAÑANA" : d.dia.toUpperCase()}</button>`).join("");
   document.querySelectorAll("#hDias button").forEach(b => b.onclick = () => { hSel = +b.dataset.i; generar(); });
 
+  let vals = null;
+  const dibujar = () => CLIMA.placa(lienzo, vals, foto);
+
+  // Casilleros para corregir a mano los números de la placa
+  function armarEditor() {
+    const est = Object.entries(CLIMA.ESTADO_TXT);
+    const sel = (k, v) => `<select data-k="${k}">${est.map(([e, txt]) => `<option value="${e}"${e === v ? " selected" : ""}>${txt}</option>`).join("")}</select>`;
+    const num = (k, v) => `<input type="number" data-k="${k}" value="${v}">`;
+    document.getElementById("editor").innerHTML = `
+      <h3>CORREGIR DATOS DE LA PLACA</h3>
+      <div class="ed"><input class="fecha" data-k="fecha" value="${vals.fecha}"></div>
+      <div class="ed"><span>Mín/Máx</span>${num("min", vals.min)}${num("max", vals.max)}</div>
+      ${vals.franjas.map((f, i) => `<div class="ed"><span>${f.n.charAt(0) + f.n.slice(1).toLowerCase()}</span>${num(`franjas.${i}.a`, f.a)}${num(`franjas.${i}.b`, f.b)}${sel(`franjas.${i}.estado`, f.estado)}</div>`).join("")}
+      <h3>HORARIOS</h3>
+      ${vals.horas.map((x, i) => `<div class="ed"><span>Hora</span>${num(`horas.${i}.h`, x.h)}${num(`horas.${i}.temp`, x.temp)}${sel(`horas.${i}.estado`, x.estado)}</div>`).join("")}`;
+    document.querySelectorAll("#editor [data-k]").forEach(el => el.oninput = () => {
+      const p = el.dataset.k.split(".");
+      let o = vals; while (p.length > 1) o = o[p.shift()];
+      o[p[0]] = el.type === "number" ? (el.value === "" ? "" : +el.value) : el.value;
+      dibujar();
+    });
+  }
+
   async function generar() {
     document.querySelectorAll("#hDias button").forEach((b, i) => b.classList.toggle("on", i === hSel));
-    await CLIMA.placa(lienzo, datos, dias[hSel], foto, hSel === 0);
+    vals = CLIMA.valoresPlaca(datos, dias[hSel]);
+    armarEditor();
+    await dibujar();
     const n = CLIMA.nota(datos, dias, hSel);
     document.getElementById("notaTit").value = n.titulo;
     document.getElementById("notaCuerpo").innerHTML = n.html;
@@ -241,11 +276,11 @@
   document.getElementById("foto").onchange = (e) => {
     const f = e.target.files[0]; if (!f) return;
     const img = new Image();
-    img.onload = () => { foto = img; generar(); };
+    img.onload = () => { foto = img; dibujar(); };
     img.src = URL.createObjectURL(f);
     e.target.value = "";
   };
-  document.getElementById("sinFoto").onclick = () => { foto = null; generar(); };
+  document.getElementById("sinFoto").onclick = () => { foto = null; dibujar(); };
   document.getElementById("bajar").onclick = () => lienzo.toBlob(b => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(b); a.download = `vive-clima-${dias[hSel].fecha}.png`; a.click();

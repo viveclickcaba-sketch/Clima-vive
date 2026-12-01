@@ -198,13 +198,38 @@ Object.assign(CLIMA, (() => {
     return logoProm;
   }
 
+  // ---------------- valores sugeridos para la placa (editables en la página)
+  const ESTADO_TXT = { soleado: "soleado", noche: "despejado", nublado: "nublado", lloviznas: "lloviznas", lluvia: "lluvias", tormenta: "tormentas" };
+  function estadoFranja(hs, deNoche) {
+    const ll = hs.reduce((s, h) => s + (h.lluvia || 0), 0);
+    if (ll >= 10) return "tormenta";
+    if (ll >= 1) return "lluvia";
+    if (ll >= 0.2) return "lloviznas";
+    const nb = hs.filter(h => h.nubes !== undefined).map(h => (h.nubes <= 1 ? h.nubes * 100 : h.nubes));
+    if (nb.length && nb.reduce((s, x) => s + x, 0) / nb.length >= 70) return "nublado";
+    return deNoche ? "noche" : "soleado";
+  }
+  function valoresPlaca(datos, d) {
+    const hs = horasDe(datos, d.fecha), fr = franjas(hs);
+    const rango = (x) => x.length ? [Math.round(Math.min(...x.map(h => h.temp))), Math.round(Math.max(...x.map(h => h.temp)))] : [d.min, d.max];
+    const f = [["MAÑANA", fr.manana, false], ["TARDE", fr.tarde, false], ["NOCHE", fr.noche, true]].map(([n, x, noc]) => {
+      const [a, b] = rango(x);
+      return { n, estado: x.length ? estadoFranja(x, noc) : d.estado, a, b };
+    });
+    const horas = [9, 13, 17, 21].map(hr => {
+      const h = hs.find(x => +x.t.slice(11, 13) === hr);
+      return { h: hr, estado: h ? CLIMA.estadoHora(h) : (hr >= 20 ? "noche" : d.estado), temp: h ? Math.round(h.temp) : "" };
+    });
+    return { fecha: `${fechaCorta(d)} · CABA`, min: d.min, max: d.max, franjas: f, horas };
+  }
+
   // ---------------- placa 1080 x 1920
-  async function placa(canvas, datos, d, foto, esHoy) {
+  async function placa(canvas, v, foto) {
     await Promise.all(["800 80px Montserrat", "500 40px Montserrat"].map(f => document.fonts.load(f)));
     const W = 1080, H = 1920, F = "Montserrat, Arial, sans-serif";
     canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
-    const r = resumen(datos, d);
+    const t = (txt, x, y, font, color = "#fff", align = "center") => { ctx.font = `${font} ${F}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.fillText(txt, x, y); };
 
     // Fondo: foto a pantalla completa (recorte tipo "cover") o color liso
     ctx.fillStyle = "#1b2430"; ctx.fillRect(0, 0, W, H);
@@ -214,57 +239,51 @@ Object.assign(CLIMA, (() => {
     }
 
     // Logo VIVE CABA (imagen logo-vive-caba.png; si no carga, se escribe "VIVE")
-    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.textBaseline = "alphabetic";
     const logo = await cargarLogo();
     if (logo) {
       const lw = 190, lh = lw * logo.height / logo.width;
       ctx.drawImage(logo, (W - lw) / 2, 232 - lh, lw, lh);
-    } else {
-      ctx.fillStyle = "#FF0000"; ctx.font = `800 96px ${F}`;
-      ctx.fillText("VIVE", W / 2, 175);
-    }
+    } else t("VIVE", W / 2, 175, "800 96px", "#FF0000");
 
     // Tarjeta oscura translúcida
-    const cx = 70, cy = 280, cw = W - 140, ch = 1360;
+    const cx = 70, cy = 280, cw = W - 140, ch = 1300;
     ctx.fillStyle = "rgba(10,10,10,0.62)"; rectRedondo(ctx, cx, cy, cw, ch, 56); ctx.fill();
 
-    ctx.fillStyle = "#fff"; ctx.font = `800 88px ${F}`;
-    ctx.fillText("PRONÓSTICO", W / 2, cy + 150); ctx.fillText("DEL TIEMPO", W / 2, cy + 252);
-    ctx.font = `500 50px ${F}`; ctx.fillText(`${fechaCorta(d)} · CABA`, W / 2, cy + 345);
+    t("PRONÓSTICO", W / 2, cy + 140, "800 88px");
+    t("DEL TIEMPO", W / 2, cy + 240, "800 88px");
+    t(v.fecha, W / 2, cy + 325, "500 48px");
 
-    // Temperatura grande (máxima) + ícono
-    ctx.textAlign = "left"; ctx.font = `800 300px ${F}`;
-    const tx = cx + 70, ty = cy + 690, num = String(d.max);
-    ctx.fillText(num, tx, ty);
-    const nw = ctx.measureText(num).width;
-    ctx.font = `800 90px ${F}`; ctx.fillText("°C", tx + nw + 12, ty - 190);
-    const est = esHoy ? d.estado : d.estado;
-    iconoGrande(ctx, est, cx + cw - 230, ty - 110, 165);
+    // Mínima y máxima, del mismo tamaño
+    const c1 = W / 2 - 235, c2 = W / 2 + 235;
+    t("MÍNIMA", c1, cy + 440, "800 44px", "#cfcfcf");
+    t("MÁXIMA", c2, cy + 440, "800 44px", "#cfcfcf");
+    t(`${v.min}°`, c1, cy + 575, "800 140px");
+    t(`${v.max}°`, c2, cy + 575, "800 140px", "#FF3B3B");
+    ctx.fillStyle = "#FF0000"; ctx.fillRect(W / 2 - 4, cy + 395, 8, 200);
 
-    ctx.font = `500 62px ${F}`; ctx.fillStyle = "#fff";
-    ctx.fillText("Mín: ", tx, ty + 120);
-    let w = ctx.measureText("Mín: ").width; ctx.font = `800 62px ${F}`; ctx.fillText(`${d.min}°C`, tx + w, ty + 120);
-    ctx.font = `500 62px ${F}`; ctx.fillText("Máx: ", tx, ty + 205);
-    w = ctx.measureText("Máx: ").width; ctx.font = `800 62px ${F}`; ctx.fillStyle = "#FF3B3B"; ctx.fillText(`${d.max}°C`, tx + w, ty + 205);
+    ctx.fillStyle = "#FF0000"; ctx.fillRect(cx + 70, cy + 635, cw - 140, 8);
 
-    // Línea roja
-    ctx.fillStyle = "#FF0000"; ctx.fillRect(cx + 70, ty + 275, cw - 140, 8);
-
-    // Lluvia, humedad, viento
-    const cols = [
-      ["lluvia", mm(d.lluvia || 0), iconoLluvia],
-      ["humedad", r.hum !== null ? r.hum + "%" : "–", iconoGota],
-      ["viento", r.viento !== null ? r.viento + " km/h" : "–", iconoViento],
-    ];
-    cols.forEach(([lab, val, fn], i) => {
-      const x = cx + cw * (i * 2 + 1) / 6, y = ty + 420;
-      fn(ctx, x, y, 95);
-      ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.font = `800 58px ${F}`; ctx.fillText(val, x, y + 150);
-      ctx.fillStyle = "#cfcfcf"; ctx.font = `500 44px ${F}`; ctx.fillText(lab, x, y + 210);
+    // Mañana, tarde y noche
+    v.franjas.forEach((f, i) => {
+      const x = cx + cw * (i * 2 + 1) / 6;
+      t(f.n, x, cy + 715, "800 44px");
+      iconoGrande(ctx, f.estado, x, cy + 800, 62);
+      t(`${f.a}°–${f.b}°`, x, cy + 915, "800 54px");
+      t(ESTADO_TXT[f.estado] || f.estado, x, cy + 970, "500 40px", "#cfcfcf");
     });
 
-    ctx.fillStyle = "rgba(255,255,255,0.8)"; ctx.font = `500 34px ${F}`; ctx.textAlign = "center";
-    ctx.fillText("Fuente: SMN", W / 2, H - 70);
+    ctx.fillStyle = "rgba(255,255,255,0.25)"; ctx.fillRect(cx + 70, cy + 1015, cw - 140, 3);
+
+    // 4 horarios en línea
+    v.horas.forEach((h, i) => {
+      const x = cx + cw * (i * 2 + 1) / 8;
+      t(`${h.h} h`, x, cy + 1085, "500 44px", "#cfcfcf");
+      iconoGrande(ctx, h.estado, x, cy + 1155, 48);
+      t(h.temp === "" ? "–" : `${h.temp}°`, x, cy + 1255, "800 60px");
+    });
+
+    t("Fuente: SMN", W / 2, H - 70, "500 34px", "rgba(255,255,255,0.8)");
   }
 
   // ---------------- nota del clima
@@ -386,5 +405,5 @@ Object.assign(CLIMA, (() => {
     return c.slice(0, 4);
   }
 
-  return { placa, nota, fechaCorta, consejos };
+  return { placa, valoresPlaca, nota, fechaCorta, consejos, ESTADO_TXT };
 })());
